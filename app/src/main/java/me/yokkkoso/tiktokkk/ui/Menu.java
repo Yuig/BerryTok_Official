@@ -437,7 +437,9 @@ public final class Menu {
         row.addView(value);
 
         row.setOnClickListener(v -> editText(a, key, value));
-           private static String textSummary(String key) {
+        return row;   
+    }   
+        private static String textSummary(String key) {
         String cur = Prefs.getString(key, "").trim();
         if (cur.isEmpty()) return Loc.t(PrefCatalog.DESCS.get(key));
         String flat = cur.replace('\n', ' ');
