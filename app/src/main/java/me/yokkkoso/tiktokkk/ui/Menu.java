@@ -5,7 +5,9 @@ import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -45,7 +47,13 @@ public final class Menu {
 
         FrameLayout host = new FrameLayout(a);
         host.setTag("berrytok_fullscreen_menu");
-        host.setBackgroundColor(Theme.BACKGROUND);
+        
+        // СТИЛЬ BERRYTOK: AMOLED-черный фон с тонким ежевичным неоновым контуром меню
+        GradientDrawable menuBg = new GradientDrawable();
+        menuBg.setColor(Theme.CARD); 
+        menuBg.setStroke(Theme.dp(a, 2), Theme.ACCENT); 
+        host.setBackground(menuBg);
+
         dlg.setContentView(host, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
@@ -56,12 +64,12 @@ public final class Menu {
 
         Window w = dlg.getWindow();
         if (w != null) {
-            w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Theme.BACKGROUND));
+            w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Theme.CARD));
             w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
             w.setDimAmount(0.0f);
             w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-            w.setStatusBarColor(Theme.BACKGROUND);
-            w.setNavigationBarColor(Theme.BACKGROUND);
+            w.setStatusBarColor(Theme.CARD);
+            w.setNavigationBarColor(Theme.CARD);
             w.getDecorView().setSystemUiVisibility(0);
         }
     }
@@ -72,7 +80,7 @@ public final class Menu {
 
         LinearLayout page = new LinearLayout(a);
         page.setOrientation(LinearLayout.VERTICAL);
-        page.setBackgroundColor(Theme.BACKGROUND);
+        page.setBackgroundColor(Theme.CARD);
 
         LinearLayout content = Widgets.column(a);
         content.setPadding(Theme.dp(a, 20), Theme.dp(a, 26),
@@ -86,7 +94,7 @@ public final class Menu {
         content.addView(title);
 
         TextView version = new TextView(a);
-        version.setText("MOD SETTINGS  •  v" + VERSION);
+        version.setText("OFFICIAL SETTINGS  •  v" + VERSION);
         version.setTextColor(Theme.MUTED);
         version.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
         version.setLetterSpacing(0.10f);
@@ -98,7 +106,6 @@ public final class Menu {
         sub.setTextColor(Theme.MUTED);
         sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         sub.setPadding(0, 0, 0, Theme.dp(a, 2));
-        sub.setOnClickListener(v -> openUrl(a, "https://yokkkoso.me"));
         content.addView(sub);
 
         TextView tg = new TextView(a);
@@ -106,7 +113,6 @@ public final class Menu {
         tg.setTextColor(Theme.MUTED);
         tg.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         tg.setPadding(0, 0, 0, Theme.dp(a, 14));
-        tg.setOnClickListener(v -> openUrl(a, "https://t.me/tiktokkkmod"));
         content.addView(tg);
 
         TextView langRow = new TextView(a);
@@ -132,7 +138,7 @@ public final class Menu {
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         LinearLayout footer = (LinearLayout) footer(a);
-        footer.setBackgroundColor(Theme.BACKGROUND);
+        footer.setBackgroundColor(Theme.CARD);
         footer.setPadding(Theme.dp(a, 20), Theme.dp(a, 8),
                 Theme.dp(a, 20), Theme.dp(a, 18));
         page.addView(footer, new LinearLayout.LayoutParams(
@@ -145,9 +151,9 @@ public final class Menu {
     private static void navCategory(Activity a, String cat) {
         if (HOST == null) return;
         HOST.removeAllViews();
-        HOST.setBackgroundColor(Theme.BACKGROUND);
+        HOST.setBackgroundColor(Theme.CARD);
         LinearLayout col = Widgets.column(a);
-        col.setBackgroundColor(Theme.BACKGROUND);
+        col.setBackgroundColor(Theme.CARD);
         col.addView(Widgets.backHeader(a, Loc.t(cat)));
 
         if (PrefCatalog.REGION_CAT.equals(cat)) {
@@ -171,16 +177,6 @@ public final class Menu {
             }
             col.addView(Widgets.subHeader(a, Loc.t(PrefCatalog.STATUS_CAT)));
             col.addView(statusGroup(a));
-            LinearLayout logs = new LinearLayout(a);
-            logs.setOrientation(LinearLayout.HORIZONTAL);
-            logs.setPadding(0, Theme.dp(a, 12), 0, 0);
-            logs.addView(Widgets.button(a, Loc.t("Dump screen"), false, v -> {
-                close();
-                DebugTools.dumpViews(a);
-            }));
-            logs.addView(Widgets.gap(a));
-            logs.addView(Widgets.button(a, Loc.t("View logs"), false, v -> DebugTools.showLogs(a)));
-            col.addView(logs);
         } else {
             String[][] groups = PrefCatalog.GROUPS.get(cat);
             if (groups != null) {
@@ -447,7 +443,8 @@ public final class Menu {
     private static String textSummary(String key) {
         String cur = Prefs.getString(key, "").trim();
         if (cur.isEmpty()) return Loc.t(PrefCatalog.DESCS.get(key));
-        String flat = cur.replace('\n', ' ');
+        String flat = cur.replace('
+', ' ');
         return flat.length() > 60 ? flat.substring(0, 60) + "..." : flat;
     }
 
