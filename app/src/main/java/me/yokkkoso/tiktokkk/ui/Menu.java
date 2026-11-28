@@ -48,7 +48,6 @@ public final class Menu {
         FrameLayout host = new FrameLayout(a);
         host.setTag("berrytok_fullscreen_menu");
         
-        // СТИЛЬ BERRYTOK: AMOLED-черный фон с тонким ежевичным неоновым контуром меню
         GradientDrawable menuBg = new GradientDrawable();
         menuBg.setColor(Theme.CARD); 
         menuBg.setStroke(Theme.dp(a, 2), Theme.ACCENT); 
@@ -129,7 +128,7 @@ public final class Menu {
             if (!first) group.addView(Widgets.divider(a));
             first = false;
             final String cat = c[0];
-            group.addView(Widgets.categoryRow(a, c[1], Loc.t(cat), "", () -> navCategory(a, cat)));
+            group.addView(Widgets.categoryRow(a, c, Loc.t(cat), "", () -> navCategory(a, cat)));
         }
         content.addView(group);
 
@@ -181,7 +180,7 @@ public final class Menu {
             String[][] groups = PrefCatalog.GROUPS.get(cat);
             if (groups != null) {
                 for (String[] sub : groups) {
-                    if (sub[0] != null && !sub[0].isEmpty()) col.addView(Widgets.subHeader(a, Loc.t(sub[0])));
+                    if (sub != null && sub.length > 0 && sub[0] != null && !sub[0].isEmpty()) col.addView(Widgets.subHeader(a, Loc.t(sub[0])));
                     LinearLayout g = Widgets.groupCard(a);
                     for (int i = 1; i < sub.length; i++) {
                         if (i > 1) g.addView(Widgets.divider(a));
@@ -437,9 +436,10 @@ public final class Menu {
         row.addView(value);
 
         row.setOnClickListener(v -> editText(a, key, value));
-        return row;   
-    }   
-        private static String textSummary(String key) {
+        return row;
+    }
+
+    private static String textSummary(String key) {
         String cur = Prefs.getString(key, "").trim();
         if (cur.isEmpty()) return Loc.t(PrefCatalog.DESCS.get(key));
         String flat = cur.replace('\n', ' ');
@@ -461,9 +461,6 @@ public final class Menu {
                 .setView(et)
                 .setPositiveButton(android.R.string.ok, (d, w) -> {
                     Prefs.setString(key, et.getText().toString().trim());
-                    if (Prefs.AB_OVERRIDES.equals(key)) {
-                        me.yokkkoso.tiktokkk.FeatureFlags.reload();
-                    }
                     summary.setText(textSummary(key));
                 })
                 .setNegativeButton(android.R.string.cancel, null)
