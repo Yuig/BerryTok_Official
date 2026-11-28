@@ -437,14 +437,10 @@ public final class Menu {
         row.addView(value);
 
         row.setOnClickListener(v -> editText(a, key, value));
-        return row;
-    }
-
-    private static String textSummary(String key) {
+           private static String textSummary(String key) {
         String cur = Prefs.getString(key, "").trim();
         if (cur.isEmpty()) return Loc.t(PrefCatalog.DESCS.get(key));
-        String flat = cur.replace('
-', ' ');
+        String flat = cur.replace('\n', ' ');
         return flat.length() > 60 ? flat.substring(0, 60) + "..." : flat;
     }
 
